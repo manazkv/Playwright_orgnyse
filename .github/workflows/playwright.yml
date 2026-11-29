@@ -17,8 +17,13 @@ jobs:
       run: npm ci
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
-    - name: Run Playwright tests
-      run: npx playwright test
+    - name: Run ticket selection tests before booking tests
+      run: npx playwright test tests/aut/03-ticket-selection-validation.spec.ts --reporter=blob
+    - name: Run remaining Playwright tests
+      run: npx playwright test --grep-invert "AUT-03" --reporter=blob
+    - name: Merge Playwright reports
+      if: always()
+      run: npx playwright merge-reports --reporter html blob-report
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
