@@ -11,8 +11,8 @@ export default defineConfig({
   reporter: 'html',
 
   use: {
-    baseURL: 'https://application-url', // Replace with your Care Learner V2 URL
-    headless: false,
+    baseURL: 'https://application-url', // 
+    headless: true,
     screenshot: 'only-on-failure',
     trace: 'on-first-retry',
   },
